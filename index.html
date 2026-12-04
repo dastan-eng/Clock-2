@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Механические часы — Skeleton Tourbillon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #1f242d 0%, #0d1015 100%);
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
+
+    /* Внешний корпус (Безель из полированной стали) */
+    .watch-case {
+      position: relative;
+      width: 390px;
+      height: 390px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 45deg,
+        #d4d8df,
+        #7a828e,
+        #eef1f5,
+        #5c636e,
+        #d4d8df,
+        #68707c,
+        #eef1f5,
+        #d4d8df
+      );
+      padding: 18px;
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.85),
+        0 0 0 2px #474d57,
+        inset 0 2px 5px rgba(255, 255, 255, 0.8),
+        inset 0 -4px 8px rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Заводная головка (Crown) справа */
+    .crown {
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 46px;
+      background: repeating-linear-gradient(
+        to bottom,
+        #cfd4dc 0px,
+        #cfd4dc 3px,
+        #525863 3px,
+        #525863 6px
+      );
+      border-radius: 4px 8px 8px 4px;
+      box-shadow:
+        4px 6px 14px rgba(0, 0, 0, 0.7),
+        inset -2px 0 4px rgba(255, 255, 255, 0.6);
+      z-index: -1;
+    }
+
+    /* Внутренний рант (Тахиметрическая/минутная шкала) */
+    .watch-bezel-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, #141820 45%, #090b0f 100%);
+      box-shadow:
+        inset 0 10px 25px rgba(0, 0, 0, 0.95),
+        0 0 0 3px #232832;
+      overflow: hidden;
+    }
+
+    /* Механизм (Скелетон-шестерёнки на фоне) */
+    .gears-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0.32;
+      pointer-events: none;
+    }
+
+    .gear {
+      position: absolute;
+      transform-origin: center;
+    }
+
+    .gear-gold {
+      fill: #d4af37;
+    }
+
+    .gear-steel {
+      fill: #94a3b8;
+    }
+
+    .gear-1 {
+      width: 150px;
+      height: 150px;
+      top: 42px;
+      left: 48px;
+      animation: spin-cw 24s linear infinite;
+    }
+
+    .gear-2 {
+      width: 115px;
+      height: 115px;
+      bottom: 45px;
+      right: 52px;
+      animation: spin-ccw 16s linear infinite;
+    }
+
+    .gear-3 {
+      width: 85px;
+      height: 85px;
+      top: 155px;
+      right: 45px;
+      animation: spin-cw 10s linear infinite;
+    }
+
+    @keyframes spin-cw {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spin-ccw {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    /* Бренд и надписи на циферблате */
+    .brand-label {
+      position: absolute;
+      top: 72px;
+      width: 100%;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      color: #e2e8f0;
+      letter-spacing: 3px;
+      font-size: 14px;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 8px;
+      letter-spacing: 2px;
+      color: #d4af37;
+      margin-top: 3px;
+    }
+
+    /* Окошко даты на "3 часах" */
+    .date-window {
+      position: absolute;
+      right: 54px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 24px;
+      background: linear-gradient(180deg, #e2e8f0 0%, #ffffff 50%, #cbd5e1 100%);
+      border: 2px solid #b4943e;
+      border-radius: 3px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #0f172a;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Контейнер для деления шкалы и римских цифр */
+    .dial-markers {
+      position: absolute;
+      inset: 0;
+    }
+
+    .tick {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 2px;
+      height: 100%;
+      transform-origin: center;
+    }
+
+    .tick::before {
+      content: '';
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1.5px;
+      height: 8px;
+      background: rgba(203, 213, 225, 0.5);
+    }
+
+    .tick.major::before {
+      width: 3.5px;
+      height: 15px;
+      background: linear-gradient(180deg, #f3e5ab, #d4af37);
+      box-shadow: 0 0 6px rgba(212, 175, 55, 0.5);
+    }
+
+    .numeral {
+      position: absolute;
+      inset: 26px;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #f1f5f9;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
+    }
+
+    .numeral span {
+      display: inline-block;
+    }
+
+    /* Стрелки часов */
+    .hand {
+      position: absolute;
+      left: 50%;
+      bottom: 50%;
+      transform-origin: 50% 100%;
+      border-radius: 4px;
+      filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.75));
+      pointer-events: none;
+    }
+
+    /* Часовая стрелка (Мечевидная с люминофором) */
+    .hour-hand {
+      width: 10px;
+      height: 92px;
+      margin-left: -5px;
+      background: linear-gradient(90deg, #94a3b8 0%, #ffffff 50%, #64748b 100%);
+      clip-path: polygon(50% 0%, 100% 22%, 82% 100%, 18% 100%, 0% 22%);
+      z-index: 3;
+    }
+
+    .hour-hand::after {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 48px;
+      background: #38bdf8;
+      box-shadow: 0 0 6px #38bdf8;
+      border-radius: 2px;
+    }
+
+    /* Минутная стрелка */
+    .minute-hand {
+      width: 7px;
+      height: 134px;
+      margin-left: -3.5px;
+      background: linear-gradient(90deg, #cbd5e1 0%, #ffffff 50%, #64748b 100%);
+      clip-path: polygon(50% 0%, 100% 14%, 80% 100%, 20% 100%, 0% 14%);
+      z-index: 4;
+    }
+
+    .minute-hand::after {
+      content: '';
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2.5px;
+      height: 82px;
+      background: #38bdf8;
+      box-shadow: 0 0 6px #38bdf8;
+      border-radius: 2px;
+    }
+
+    /* Секундная стрелка с противовесом */
+    .second-hand {
+      width: 2px;
+      height: 152px;
+      margin-left: -1px;
+      background: #ef4444;
+      z-index: 5;
+    }
+
+    /* Хвостовик-противовес секундной стрелки */
+    .second-hand::before {
+      content: '';
+      position: absolute;
+      bottom: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 32px;
+      background: #ef4444;
+      border-radius: 2px;
+    }
+
+    /* Центральный штифт (Ось крепления стрелок) */
+    .center-cap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fff6d6, #d4af37 65%, #785c12 100%);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.8);
+      z-index: 6;
+    }
+
+    .center-cap::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #1e293b;
+    }
+
+    /* Сапфировое стекло с реалистичным бликом */
+    .sapphire-glass {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.16) 0%,
+        rgba(255, 255, 255, 0.04) 42%,
+        rgba(255, 255, 255, 0) 43%
+      );
+      box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="watch-case">
+    <div class="crown"></div>
+
+    <div class="watch-bezel-inner">
+      <!-- Слой вращающихся шестеренок (Механизм) -->
+      <div class="gears-layer">
+        <svg class="gear gear-gold gear-1" viewBox="0 0 100 100">
+          <path d="M50 15a35 35 0 1 0 0 70 35 35 0 0 0 0-70zm0 12a23 23 0 1 1 0 46 23 23 0 0 1 0-46z"/>
+          <path d="M46 2h8v14h-8zm0 82h8v14h-8zM2 46h14v8H2zm82 0h14v8H84zM14.6 20.3l5.7-5.7 9.9 9.9-5.7 5.7zm55.2 55.2l5.7-5.7 9.9 9.9-5.7 5.7zM20.3 85.4l-5.7-5.7 9.9-9.9 5.7 5.7zm55.2-55.2l-5.7-5.7 9.9-9.9 5.7 5.7z"/>
+          <rect x="48" y="15" width="4" height="70"/>
+          <rect x="15" y="48" width="70" height="4"/>
+        </svg>
+
+        <svg class="gear gear-steel gear-2" viewBox="0 0 100 100">
+          <path d="M50 18a32 32 0 1 0 0 64 32 32 0 0 0 0-64zm0 12a20 20 0 1 1 0 40 20 20 0 0 1 0-40z"/>
+          <path d="M46 4h8v15h-8zm0 77h8v15h-8zM4 46h15v8H4zm77 0h15v8H81zM16 21.6l5.6-5.6 10.6 10.6-5.6 5.6zm51.8 51.8l5.6-5.6 10.6 10.6-5.6 5.6zM21.6 84l-5.6-5.6 10.6-10.6 5.6 5.6zm51.8-51.8l-5.6-5.6 10.6-10.6 5.6 5.6z"/>
+          <circle cx="50" cy="50" r="8"/>
+        </svg>
+
+        <svg class="gear gear-gold gear-3" viewBox="0 0 100 100">
+          <path d="M50 20a30 30 0 1 0 0 60 30 30 0 0 0 0-60zm0 12a18 18 0 1 1 0 36 18 18 0 0 1 0-36z"/>
+          <path d="M46 6h8v15h-8zm0 73h8v15h-8zM6 46h15v8H6zm73 0h15v8H79z"/>
+        </svg>
+      </div>
+
+      <!-- Гравировка на циферблате -->
+      <div class="brand-label">
+        CHRONOMÈTRE
+        <span class="brand-sub">AUTOMATIC • 25 JEWELS</span>
+      </div>
+
+      <!-- Окошко числа месяца -->
+      <div class="date-window" id="date-day">04</div>
+
+      <!-- Шкала и цифры (генерируются скриптом) -->
+      <div class="dial-markers" id="dial-markers"></div>
+
+      <!-- Стрелки -->
+      <div class="hand hour-hand" id="hour-hand"></div>
+      <div class="hand minute-hand" id="minute-hand"></div>
+      <div class="hand second-hand" id="second-hand"></div>
+
+      <!-- Центральная ось -->
+      <div class="center-cap"></div>
+
+      <!-- Блик стекла -->
+      <div class="sapphire-glass"></div>
+    </div>
+  </div>
+
+  <script>
+    class MechanicalWatch {
+      constructor() {
+        this.markersContainer = document.getElementById('dial-markers');
+        this.hourHand = document.getElementById('hour-hand');
+        this.minuteHand = document.getElementById('minute-hand');
+        this.secondHand = document.getElementById('second-hand');
+        this.dateDay = document.getElementById('date-day');
+
+        this.buildDial();
+        this.animate();
+      }
+
+      // Генерация 60 минутных рисок и римских цифр
+      buildDial() {
+        const numerals = {
+          12: 'XII',
+          1: 'I',
+          2: 'II',
+          4: 'IV',
+          5: 'V',
+          6: 'VI',
+          7: 'VII',
+          8: 'VIII',
+          9: 'IX',
+          10: 'X',
+          11: 'XI'
+          // На позиции 3 расположено окошко даты
+        };
+
+        for (let i = 0; i < 60; i++) {
+          const tick = document.createElement('div');
+          tick.className = i % 5 === 0 ? 'tick major' : 'tick';
+          tick.style.transform = `rotate(${i * 6}deg)`;
+          this.markersContainer.appendChild(tick);
+        }
+
+        for (let h = 1; h <= 12; h++) {
+          if (!numerals[h]) continue;
+          const angle = h * 30;
+          const numWrap = document.createElement('div');
+          numWrap.className = 'numeral';
+          numWrap.style.transform = `rotate(${angle}deg)`;
+
+          const span = document.createElement('span');
+          span.textContent = numerals[h];
+          // Выравниваем текст обратно, чтобы цифры стояли вертикально
+          span.style.transform = `rotate(-${angle}deg)`;
+
+          numWrap.appendChild(span);
+          this.markersContainer.appendChild(numWrap);
+        }
+      }
+
+      // Плавное обновление стрелок (60 FPS как у настоящего калибра 28800 пк/ч)
+      animate() {
+        const now = new Date();
+
+        const ms = now.getMilliseconds();
+        const sec = now.getSeconds() + ms / 1000;
+        const min = now.getMinutes() + sec / 60;
+        const hr = (now.getHours() % 12) + min / 60;
+
+        const secDeg = sec * 6;
+        const minDeg = min * 6;
+        const hrDeg = hr * 30;
+
+        this.secondHand.style.transform = `rotate(${secDeg}deg)`;
+        this.minuteHand.style.transform = `rotate(${minDeg}deg)`;
+        this.hourHand.style.transform = `rotate(${hrDeg}deg)`;
+
+        // Обновление числа в окошке даты
+        this.dateDay.textContent = String(now.getDate()).padStart(2, '0');
+
+        requestAnimationFrame(() => this.animate());
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      new MechanicalWatch();
+    });
+  </script>
+</body>
+</html>
